@@ -31,7 +31,7 @@ This might be sufficient if you use Leptonica only for image processing and the 
 However, it is a good idea to compile Leptonica with [zlib](https://github.com/zlib-ng/zlib-ng), [png](http://www.libpng.org/pub/png/libpng.html), [jpeg](https://www.libjpeg-turbo.org/) and [TIFF](http://www.libtiff.org/) support.
 
 You should also consider installing the following other external imaging libraries (and their dependencies) as needed:
-* [Gif](https://giflib.sourceforge.net/)
+* [gif](https://giflib.sourceforge.net/)
 * [OpenJPEG](https://github.com/uclouvain/openjpeg) a.k.a  JPEG 2000
 * [WebP](https://developers.google.com/speed/webp)
 
