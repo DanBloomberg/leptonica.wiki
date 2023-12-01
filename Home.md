@@ -28,7 +28,7 @@ To build Leptonica you only need a C compiler and [GNU Autotools](https://en.wik
 Without other external libraries Leptonica only supports the following image formats: `bmp`, `pnm`, `spix`.
 This might be sufficient if you use Leptonica only for image processing and the image is opened by other tools (e.g. [Qt](https://www.qt.io/)).
 
-However, it is a good idea to compile Leptonica with [zlib](https://github.com/zlib-ng/zlib-ng), [png](http://www.libpng.org/pub/png/libpng.html), [Jpeg](https://www.libjpeg-turbo.org/) and [TIFF](http://www.libtiff.org/) support.
+However, it is a good idea to compile Leptonica with [zlib](https://github.com/zlib-ng/zlib-ng), [png](http://www.libpng.org/pub/png/libpng.html), [jpeg](https://www.libjpeg-turbo.org/) and [TIFF](http://www.libtiff.org/) support.
 
 You should also consider installing the following other external imaging libraries (and their dependencies) as needed:
 * [Gif](https://giflib.sourceforge.net/)
