@@ -18,26 +18,24 @@ With [Git](https://git-scm.com/) you can get the current source code (e.g. with 
 git clone --depth=1 https://github.com/DanBloomberg/leptonica
 ```
 
-Parameter `--depth=1` limits code history to the latest commit, so if you want to work with full code history, skip this parameter.
+Parameter `--depth=1` limits code history to the latest commit, so if you want to work with the full code history, skip this parameter.
 
 
 ## Dependencies
 
-To build Leptonica you only need C compiler and [GNU Autotools](https://en.wikipedia.org/wiki/GNU_Autotools) or [CMake](https://cmake.org/).
+To build Leptonica you only need a C compiler and [GNU Autotools](https://en.wikipedia.org/wiki/GNU_Autotools) or [CMake](https://cmake.org/).
 
-Without other external libraries Leptonica only support the following image formats: `bmp`, `pnm`, `spix`.
+Without other external libraries Leptonica only supports the following image formats: `bmp`, `pnm`, `spix`.
 This might be sufficient if you use Leptonica only for image processing and the image is opened by other tools (e.g. [Qt](https://www.qt.io/)).
 
-However, it might be good idea to compile Leptonica with [zlib](https://github.com/zlib-ng/zlib-ng) and [png](http://www.libpng.org/pub/png/libpng.html)  support.
+However, it is a good idea to compile Leptonica with [zlib](https://github.com/zlib-ng/zlib-ng), [png](http://www.libpng.org/pub/png/libpng.html), [Jpeg](https://www.libjpeg-turbo.org/) and [TIFF](http://www.libtiff.org/) support.
 
-You should consider to installing the following other libraries (and their dependencies) as need:
-* [Jpeg](https://www.libjpeg-turbo.org/)
+You should also consider installing the following other external imaging libraries (and their dependencies) as needed:
 * [Gif](https://giflib.sourceforge.net/)
 * [OpenJPEG](https://github.com/uclouvain/openjpeg) a.k.a  JPEG 2000
 * [WebP](https://developers.google.com/speed/webp)
-* [TIFF](http://www.libtiff.org/)
 
-The presence of dependencies is recognised automatically, so you do not need to activate them (but you can deactivate them).
+The presence of dependencies is recognized automatically, so you do not need to activate them (but you can deactivate them).
 
 
 ## Windows
@@ -74,7 +72,7 @@ call "c:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary
 
 ### Optional: Installing dependencies
 
-This is not a comprehensive guide to creating external libraries - just use it as an example and customise the creation parameters according to your needs.
+This is not a comprehensive guide to creating external libraries - just use it as an example and customize the creation parameters according to your needs.
 
 **Note**: The following steps use the latest code of the external libraries - you should use the stable version.
 
@@ -90,7 +88,6 @@ cmake --build build --config Release --target install
 chdir ..
 ```
 
-
 #### Build and Install libpng
 
 ```sh
@@ -98,16 +95,6 @@ curl -sSL https://download.sourceforge.net/libpng/lpng1640.zip -o lpng1640.zip
 unzip.exe -qq lpng1640.zip
 chdir lpng1640
 cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -DPNG_TESTS=OFF -DPNG_SHARED=OFF
-cmake --build build --config Release --target install
-chdir ..
-```
-
-#### Build and Install giflib
-
-```sh
-git clone --depth 1 https://github.com/xbmc/giflib.git
-chdir giflib
-cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
 cmake --build build --config Release --target install
 chdir ..
 ```
@@ -126,6 +113,26 @@ cmake --build build --config Release --target install
 chdir ..
 ```
 
+#### Build and Install libtiff
+
+```sh
+git clone --depth 1 https://gitlab.com/libtiff/libtiff.git
+chdir libtiff
+cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -Dtiff-tools=OFF -Dtiff-tests=OFF -Dtiff-contrib=OFF -Dtiff-docs=OFF
+cmake --build build --config Release --target install
+chdir ..
+```
+
+#### Build and Install giflib
+
+```sh
+git clone --depth 1 https://github.com/xbmc/giflib.git
+chdir giflib
+cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
+cmake --build build --config Release --target install
+chdir ..
+```
+
 #### Build and Install webp
 
 ```sh
@@ -136,7 +143,15 @@ cmake --build build --config Release --target install
 chdir ..
 ```
 
-#### Build and Install tiff and its depencies
+#### Build and Install openjpeg
+
+```sh
+git clone --depth 1 https://github.com/uclouvain/openjpeg.git
+chdir openjpeg
+cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
+cmake --build build --config Release --target install
+chdir ..
+```
 
 ##### Build and Install jbigkit
 
@@ -169,27 +184,6 @@ cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_
 cmake --build build --config Release --target install
 chdir ..
 ```
-
-##### Build and Install libtiff
-
-```sh
-git clone --depth 1 https://gitlab.com/libtiff/libtiff.git
-chdir libtiff
-cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -Dtiff-tools=OFF -Dtiff-tests=OFF -Dtiff-contrib=OFF -Dtiff-docs=OFF
-cmake --build build --config Release --target install
-chdir ..
-```
-
-#### Build and Install openjpeg
-
-```sh
-git clone --depth 1 https://github.com/uclouvain/openjpeg.git
-chdir openjpeg
-cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
-cmake --build build --config Release --target install
-chdir ..
-```
-
 
 ### Build and Install Leptonica
 
