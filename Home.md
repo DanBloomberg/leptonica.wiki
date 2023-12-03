@@ -123,35 +123,6 @@ cmake --build build --config Release --target install
 chdir ..
 ```
 
-#### Build and Install giflib
-
-```sh
-git clone --depth 1 https://github.com/xbmc/giflib.git
-chdir giflib
-cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
-cmake --build build --config Release --target install
-chdir ..
-```
-
-#### Build and Install webp
-
-```sh
-git clone --depth 1 https://chromium.googlesource.com/webm/libwebp
-chdir libwebp
-cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -DWEBP_BUILD_WEBP_JS=OFF -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=OFF -DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF -DWEBP_BUILD_WEBPMUX=OFF -DWEBP_BUILD_EXTRAS=OFF -DWEBP_BUILD_WEBP_JS=OFF
-cmake --build build --config Release --target install
-chdir ..
-```
-
-#### Build and Install openjpeg
-
-```sh
-git clone --depth 1 https://github.com/uclouvain/openjpeg.git
-chdir openjpeg
-cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
-cmake --build build --config Release --target install
-chdir ..
-```
 
 ##### Build and Install jbigkit
 
@@ -184,6 +155,38 @@ cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_
 cmake --build build --config Release --target install
 chdir ..
 ```
+
+
+#### Build and Install giflib
+
+```sh
+git clone --depth 1 https://github.com/xbmc/giflib.git
+chdir giflib
+cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
+cmake --build build --config Release --target install
+chdir ..
+```
+
+#### Build and Install webp
+
+```sh
+git clone --depth 1 https://chromium.googlesource.com/webm/libwebp
+chdir libwebp
+cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -DWEBP_BUILD_WEBP_JS=OFF -DWEBP_BUILD_ANIM_UTILS=OFF -DWEBP_BUILD_CWEBP=OFF -DWEBP_BUILD_DWEBP=OFF -DWEBP_BUILD_GIF2WEBP=OFF -DWEBP_BUILD_IMG2WEBP=OFF -DWEBP_BUILD_VWEBP=OFF -DWEBP_BUILD_WEBPMUX=OFF -DWEBP_BUILD_EXTRAS=OFF -DWEBP_BUILD_WEBP_JS=OFF
+cmake --build build --config Release --target install
+chdir ..
+```
+
+#### Build and Install openjpeg
+
+```sh
+git clone --depth 1 https://github.com/uclouvain/openjpeg.git
+chdir openjpeg
+cmake -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% 
+cmake --build build --config Release --target install
+chdir ..
+```
+
 
 ### Build and Install Leptonica
 
