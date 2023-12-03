@@ -113,7 +113,7 @@ cmake --build build --config Release --target install
 chdir ..
 ```
 
-#### Build and Install libtiff
+#### Build and Install libtiff and its dependencies
 
 ```sh
 git clone --depth 1 https://gitlab.com/libtiff/libtiff.git
