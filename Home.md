@@ -1,5 +1,3 @@
-Welcome to the leptonica wiki!
-
 # Build
 
 ## Get the source
@@ -147,10 +145,8 @@ chdir ..\..\..
 ##### Build and Install lzma
 
 ```sh
-curl -sSL https://sourceforge.net/projects/lzmautils/files/xz-5.4.5.tar.zst/download -o xz-5.4.5.tar.zst
-zstd -d xz-5.4.5.tar.zst
-tar xf  xz-5.4.5.tar
-chdir xz-5.4.5
+git clone --depth 1 https://github.com/tukaani-project/xz.git
+cd xz
 cmake -Bbuild -DCMAKE_PREFIX_PATH=%INSTALL_DIR% -DCMAKE_INSTALL_PREFIX=%INSTALL_DIR% -DBUILD_TESTING=OFF -DBUILD_SHARED_LIBS=ON
 cmake --build build --config Release --target install
 chdir ..
